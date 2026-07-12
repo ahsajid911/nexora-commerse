@@ -3,12 +3,19 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
+# Copy root lockfile and workspace config
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+
+# Copy API-specific files
+COPY apps/api/package.json ./apps/api/
+COPY apps/api/tsconfig.json ./apps/api/
+COPY apps/api/src ./apps/api/src
+
+# Install dependencies
 RUN corepack enable && pnpm install --frozen-lockfile
 
-COPY tsconfig.json ./
-COPY src ./src
-
+# Build API
+WORKDIR /app/apps/api
 RUN pnpm build
 
 # Production stage
@@ -18,14 +25,19 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY package.json pnpm-lock.yaml ./
+# Copy production files
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY apps/api/package.json ./apps/api/
+
+# Install production dependencies only
 RUN corepack enable && pnpm install --prod --frozen-lockfile
 
-COPY --from=builder /app/dist ./dist
+# Copy built files
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
 
 EXPOSE 4000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://localhost:4000/api/v1/health || exit 1
 
-CMD ["node", "dist/server.js"]
+CMD ["node", "apps/api/dist/server.js"]
