@@ -29,8 +29,8 @@ ENV NODE_ENV=production
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/api/package.json ./apps/api/
 
-# Install production dependencies only
-RUN corepack enable && pnpm install --prod --frozen-lockfile
+# Install production dependencies only (skip prepare script to avoid husky error)
+RUN corepack enable && pnpm install --prod --frozen-lockfile --ignore-scripts
 
 # Copy built files
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
