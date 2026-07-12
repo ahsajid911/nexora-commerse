@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm turbo run build --filter=@nexora/storefront...",
+  "outputDirectory": ".next",
+  "environmentVariables": [
+    {
+      "key": "NEXT_PUBLIC_API_URL",
+      "value": "@api-url"
+    },
+    {
+      "key": "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY",
+      "value": "@stripe-publishable-key"
+    }
+  ]
+}

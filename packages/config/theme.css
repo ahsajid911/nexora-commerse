@@ -1,0 +1,109 @@
+/*
+ * Nexora Commerce Design Tokens
+ * Tailwind CSS v4 theme extension
+ *
+ * Source of truth: .claude/DESIGN_SYSTEM.md
+ * Imported by apps/storefront and apps/admin via globals.css
+ */
+
+@theme {
+  /* ── Colors ─────────────────────────────────────────────── */
+
+  /* Neutrals */
+  --color-bg: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C1B19;
+  --color-ink-muted: #6B6863;
+
+  /* Brand */
+  --color-primary: #2E3B2F;
+  --color-primary-hover: #23301F;
+  --color-accent: #B08968;
+
+  /* Feedback */
+  --color-success: #3C6E47;
+  --color-error: #A13D3D;
+  --color-warning: #B8860B;
+
+  /* Borders */
+  --color-border: #E5E1DB;
+  --color-border-strong: #C9C3B8;
+
+  /* ── Typography ─────────────────────────────────────────── */
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  /* ── Spacing ────────────────────────────────────────────── */
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 48px;
+  --spacing-8: 64px;
+  --spacing-9: 96px;
+  --spacing-10: 128px;
+
+  /* ── Border Radius ──────────────────────────────────────── */
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+
+  /* ── Focus Ring ─────────────────────────────────────────── */
+
+  --ring-color: #2E3B2F;
+  --ring-offset: 2px;
+}
+
+/*
+ * Base layer styles
+ */
+@layer base {
+  :root {
+    --color-bg: #FAF9F7;
+    --color-surface: #FFFFFF;
+    --color-ink: #1C1B19;
+    --color-ink-muted: #6B6863;
+    --color-primary: #2E3B2F;
+    --color-primary-hover: #23301F;
+    --color-accent: #B08968;
+    --color-success: #3C6E47;
+    --color-error: #A13D3D;
+    --color-warning: #B8860B;
+    --color-border: #E5E1DB;
+    --color-border-strong: #C9C3B8;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  /* Focus visible ring for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--ring-color);
+    outline-offset: var(--ring-offset);
+  }
+}
